@@ -63,10 +63,10 @@ button[aria-expanded=true]+.drop{display:block}
 .open{position:relative;padding-top:6px}
 .open-pic{position:relative;border-radius:0 18px 18px 18px;overflow:hidden;height:clamp(640px,72vh,720px);background:var(--tint)}
 .open-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.notch{position:absolute;left:-1px;top:-1px;width:min(661px,54%);background:#fff;padding:23px 52px 40px 1px;border-bottom-right-radius:18px;z-index:2}
+.notch{position:absolute;left:-2px;top:-2px;width:min(662px,54%);background:#fff;padding:24px 52px 40px 2px;border-bottom-right-radius:18px;z-index:2}
 .notch:before,.notch:after{content:"";position:absolute;width:18px;height:18px;background:radial-gradient(circle at 100% 100%,transparent 17.5px,#fff 18px)}
-.notch:before{left:calc(100% - .5px);top:1px}
-.notch:after{left:1px;top:calc(100% - .5px)}
+.notch:before{left:calc(100% - .5px);top:2px}
+.notch:after{left:2px;top:calc(100% - .5px)}
 .notch .lead{margin-top:22px;max-width:36rem}
 .notch .acts{margin-top:22px}
 .ask{position:absolute;right:24px;bottom:24px;z-index:3;width:min(500px,calc(100% - 48px));background:#fff;border-radius:14px;box-shadow:var(--sh);padding:22px}
