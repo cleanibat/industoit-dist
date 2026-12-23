@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Mét
 if (!empty($_POST['site_web'])) { header('Location: /merci/', true, 303); exit; }          // robot
 function v($k, $n = 300) { $x = $_POST[$k] ?? ''; if (is_array($x)) $x = implode(', ', array_filter($x, 'is_string')); $x = trim(strip_tags((string)$x)); if ($k !== 'message') $x = preg_replace('/\s+/u', ' ', $x); return mb_substr($x, 0, $n); }
 $l = ['Besoin' => v('besoin'), 'Support' => v('support'), 'Bâtiment' => v('batiment'), 'Surface (m²)' => v('surface', 12), 'Mesure IGN' => v('batiments', 2000), 'Construction' => v('annee'),
-      'Adresse' => v('adresse'), 'Échéance' => v('echeance'), 'Entreprise' => v('societe'), 'Nom' => v('nom'), 'E-mail' => v('email'), 'Téléphone' => v('telephone', 40), 'Précisions' => v('message', 4000), 'Autres sites' => v('sites', 3000), 'Source' => v('source')];
+      'Adresse' => v('adresse'), 'Échéance' => v('echeance'), 'Entreprise' => v('societe'), 'Nom' => v('nom'), 'E-mail' => v('email'), 'Téléphone' => v('telephone', 40), 'Précisions' => v('message', 4000), 'Autres sites' => v('sites', 3000), 'Source' => v('source'), 'Origine' => v('origine', 900)];
 $mailOk = filter_var($l['E-mail'], FILTER_VALIDATE_EMAIL);
 if ($l['Nom'] === '' || $l['Entreprise'] === '' || (!$mailOk && $l['Téléphone'] === '')) { http_response_code(400); exit('Merci d’indiquer votre entreprise, votre nom et un moyen de vous joindre.'); }
 // 1) Sauvegarde avant l'envoi
