@@ -1,6 +1,8 @@
 ErrorDocument 404 /404.html
 Options -Indexes
 RewriteEngine On
+# validation et renouvellement du certificat
+RewriteRule ^\.well-known/ - [L]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^industoit\.fr$ [NC]
 RewriteRule ^ https://www.industoit.fr%{REQUEST_URI} [L,R=301]
